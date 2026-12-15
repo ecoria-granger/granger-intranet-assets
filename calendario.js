@@ -10,9 +10,9 @@
     // ---- Despedida de fin de año: color propio + cuenta regresiva ----
     var DESPEDIDA_FECHA = '2026-12-18';
     var DESPEDIDA_HORA  = '21:30';       // hora a la que llega a cero el cronómetro (ej: '20:30')
-    var DESPEDIDA_BG    = '#6d28d9';  // violeta (fondo de la celda)
-    var DESPEDIDA_COLOR = '#ffffff';  // número en blanco
-    var DESPEDIDA_SOFT  = '#ede9fe';  // violeta clarito (badges)
+    var DESPEDIDA_BG    = '#16130e';  // negro (fondo de la tarjeta, la celda y el badge)
+    var DESPEDIDA_COLOR = '#e8c766';  // dorado claro (textos y números)
+    var DESPEDIDA_ORO   = '#c9a227';  // dorado intenso (bordes y brillos)
 
     // ---- Fiestas: solo se marcan cuando navidad.js activa la temporada (window.IG_NAVIDAD) ----
     var FIESTAS = {
@@ -57,10 +57,12 @@
 
     function cdUnidad(key, label) {
         return '<div style="flex:1;min-width:0;padding:6px 0 5px;border-radius:8px;text-align:center;' +
-                   'background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.22);">' +
+                   'background:rgba(201,162,39,0.08);border:1px solid rgba(201,162,39,0.38);">' +
                    '<div data-cd="' + key + '" style="font-size:20px;font-weight:800;line-height:1;' +
-                       'font-variant-numeric:tabular-nums;">--</div>' +
-                   '<div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.7px;opacity:0.85;margin-top:3px;">' + label + '</div>' +
+                       'font-variant-numeric:tabular-nums;color:' + DESPEDIDA_COLOR + ';' +
+                       'background:linear-gradient(180deg,#f7e08f 0%,' + DESPEDIDA_ORO + ' 100%);' +
+                       '-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">--</div>' +
+                   '<div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.7px;color:#b5a57e;margin-top:3px;">' + label + '</div>' +
                '</div>';
     }
 
@@ -83,9 +85,11 @@
             box = document.createElement('div');
             box.id = 'ig-cal-countdown';
             box.style.cssText =
-                'margin:0 0 10px 0;padding:10px 12px 12px;border-radius:10px;color:#fff;font-family:inherit;' +
-                'background:linear-gradient(135deg,#7c3aed 0%,' + DESPEDIDA_BG + ' 60%,#4c1d95 100%);' +
-                'box-shadow:0 4px 12px rgba(109,40,217,0.25);';
+                'margin:0 0 10px 0;padding:10px 12px 12px;border-radius:10px;color:' + DESPEDIDA_COLOR + ';font-family:inherit;' +
+                'background:radial-gradient(circle at 100% 0%,rgba(201,162,39,0.22) 0%,rgba(201,162,39,0) 55%),' +
+                    'linear-gradient(135deg,#2a241a 0%,' + DESPEDIDA_BG + ' 55%,#0a0906 100%);' +
+                'border:1px solid rgba(201,162,39,0.55);' +
+                'box-shadow:0 4px 14px rgba(0,0,0,0.25);';
             grid.parentNode.insertBefore(box, grid);
         }
 
@@ -100,7 +104,7 @@
                         '<div style="font-size:28px;line-height:1;">🎉</div>' +
                         '<div style="line-height:1.3;">' +
                             '<div style="font-size:13px;font-weight:700;">¡Hoy es la despedida!</div>' +
-                            '<div style="font-size:11px;opacity:0.85;">Fiesta de fin de Año · ¡A festejar!</div>' +
+                            '<div style="font-size:11px;color:#b5a57e;">Fiesta de fin de Año · ¡A festejar!</div>' +
                         '</div>' +
                     '</div>';
             }
@@ -113,8 +117,8 @@
             var DIAS_SEM = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
             var fechaTxt = DIAS_SEM[evento.getDay()] + ' ' + evento.getDate() + ' de ' + MESES[evento.getMonth()];
             box.innerHTML =
-                '<div style="font-size:12px;font-weight:700;line-height:1.3;">🎉 Fiesta de fin de Año</div>' +
-                '<div style="font-size:10.5px;opacity:0.85;margin-bottom:8px;">' + fechaTxt + '</div>' +
+                '<div style="font-size:12px;font-weight:700;line-height:1.3;">🎉 ' + FERIADOS[DESPEDIDA_FECHA] + '</div>' +
+                '<div style="font-size:10.5px;color:#b5a57e;margin-bottom:8px;">' + fechaTxt + '</div>' +
                 '<div style="display:flex;gap:5px;">' +
                     cdUnidad('d', 'días') + cdUnidad('h', 'horas') + cdUnidad('m', 'min') + cdUnidad('s', 'seg') +
                 '</div>';
@@ -202,11 +206,11 @@
             }
 
             if (dateKey === DESPEDIDA_FECHA) {
-                el.style.background = 'linear-gradient(135deg, #7c3aed, ' + DESPEDIDA_BG + ')';
+                el.style.background = 'linear-gradient(135deg, #2a241a, ' + DESPEDIDA_BG + ')';
                 el.style.color = DESPEDIDA_COLOR;
                 el.style.borderRadius = '4px';
                 el.style.fontWeight = '700';
-                el.style.boxShadow = '0 1px 4px rgba(109,40,217,0.35)';
+                el.style.boxShadow = 'inset 0 0 0 1px ' + DESPEDIDA_ORO + ', 0 1px 4px rgba(0,0,0,0.25)';
                 if (isToday) el.style.outline = '2px solid #BA7517';
                 el.title = '🎉 ' + FERIADOS[dateKey];
             }
