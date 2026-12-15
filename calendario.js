@@ -38,7 +38,7 @@
         '2026-11-09': 'Visita del papa a la Argentina',
         '2026-11-23': 'Día de la Soberanía Nacional',
         '2026-12-08': 'Inmaculada Concepción de María',
-        '2026-12-18': 'Despedida fin de Año Granger',
+        '2026-12-18': 'Fiesta de fin de Año',
         '2026-12-25': 'Navidad'
     };
 
