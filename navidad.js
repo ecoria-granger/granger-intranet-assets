@@ -35,6 +35,54 @@
             '<circle cx="14.5" cy="11.5" r="3" fill="#dc2626"/><circle cx="19.5" cy="11.5" r="3" fill="#dc2626"/>' +
             '<circle cx="17" cy="7.5" r="3" fill="#ef4444"/>' +
         '</svg>';
+    // Papá Noel en su trineo con dos renos (mira hacia la derecha, que es hacia donde vuela)
+    var RENO =
+        '<ellipse cx="0" cy="0" rx="19" ry="8.5" fill="#8b5a2b"/>' +
+        '<path d="M-17 -2 Q-24 -6 -22 -10" stroke="#8b5a2b" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M14 -4 L24 -17" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/>' +
+        '<ellipse cx="28" cy="-19" rx="7.5" ry="5" fill="#8b5a2b"/>' +
+        '<circle cx="27" cy="-21" r="1.1" fill="#22201c"/>' +
+        '<path d="M24 -23 L20 -33 M21.5 -29 L16 -31 M27 -23 L28 -34 M27.6 -30 L33 -33" stroke="#6b4423" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        '<path d="M12 4 L24 10 M8 5 L18 14 M-12 4 L-24 9 M-8 5 L-18 13" stroke="#6b4423" stroke-width="2.6" stroke-linecap="round"/>';
+    var SVG_TRINEO =
+        '<svg viewBox="0 0 250 90" width="250" height="90" aria-hidden="true" style="overflow:visible;">' +
+            // Estela de brillitos
+            '<circle cx="-6" cy="58" r="2.2" fill="#f7e08f" opacity=".9"/>' +
+            '<circle cx="-20" cy="54" r="1.7" fill="#f7e08f" opacity=".65"/>' +
+            '<circle cx="-33" cy="57" r="1.3" fill="#f7e08f" opacity=".45"/>' +
+            '<circle cx="-46" cy="52" r="1" fill="#f7e08f" opacity=".3"/>' +
+            // Riendas
+            '<path d="M86 42 Q130 30 178 44 M86 42 Q150 40 226 36" stroke="#c9a227" stroke-width="1.2" fill="none"/>' +
+            // Renos
+            '<g transform="translate(160 52)">' + RENO + '</g>' +
+            '<g transform="translate(208 46)">' + RENO + '</g>' +
+            '<circle cx="243" cy="27" r="2.6" fill="#ef4444"/>' +
+            '<circle cx="243" cy="27" r="5" fill="#ef4444" opacity=".25"/>' +
+            // Bolsa de regalos
+            '<ellipse cx="30" cy="34" rx="15" ry="13" fill="#a0522d"/>' +
+            '<path d="M24 22 Q30 16 36 22" stroke="#7a3e1f" stroke-width="2" fill="none"/>' +
+            '<rect x="20" y="16" width="11" height="10" rx="1.5" fill="#15803d"/>' +
+            '<rect x="24.6" y="16" width="1.8" height="10" fill="#f7e08f"/>' +
+            // Papá Noel
+            '<ellipse cx="62" cy="36" rx="13" ry="12" fill="#c81e1e"/>' +
+            '<rect x="49" y="37" width="26" height="4" fill="#22201c"/>' +
+            '<rect x="60" y="36.5" width="5" height="5" rx="1" fill="#c9a227"/>' +
+            '<path d="M70 32 Q80 34 86 42" stroke="#c81e1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="86" cy="42" r="2.8" fill="#22201c"/>' +
+            '<circle cx="66" cy="20" r="6.5" fill="#f5c9a5"/>' +
+            '<path d="M59 21 Q60 33 66 34 Q73 33 73 21 Q70 26 66 25 Q62 26 59 21 Z" fill="#fff"/>' +
+            '<circle cx="68.5" cy="18.5" r="1" fill="#22201c"/>' +
+            '<path d="M58 15 Q60 4 52 2 Q66 0 73 14 Z" fill="#c81e1e"/>' +
+            '<rect x="57" y="13" width="17" height="4.5" rx="2.2" fill="#fff"/>' +
+            '<circle cx="51.5" cy="3" r="3.2" fill="#fff"/>' +
+            // Trineo
+            '<path d="M16 42 L92 42 Q102 42 100 54 Q97 64 82 64 L30 64 Q16 64 16 42 Z" fill="#c81e1e"/>' +
+            '<path d="M16 42 Q8 32 18 27" stroke="#c81e1e" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+            '<path d="M19 50 L98 50" stroke="#c9a227" stroke-width="2.2"/>' +
+            '<path d="M30 64 L30 74 M78 64 L78 74" stroke="#c9a227" stroke-width="2.4"/>' +
+            '<path d="M8 74 L92 74 Q108 74 106 62" stroke="#c9a227" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '</svg>';
+
     // Copito para el fondo (va como data URI, por eso los # van como %23)
     var FONDO_COPOS = "url(\"data:image/svg+xml," +
         "%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E" +
@@ -91,7 +139,29 @@
             // Accesos: borde rojo al pasar el mouse
             '.ig-access-btn:hover, .ig-events-cta:hover{border-color:#c81e1e !important;}' +
             '.ig-access-btn:hover i{color:#c81e1e !important;}' +
-            '@media (max-width:768px){.ig-xmas-gorro{left:-8px;top:-18px;width:40px;height:35px;}}';
+            '@media (max-width:768px){.ig-xmas-gorro{left:-8px;top:-18px;width:40px;height:35px;}}' +
+            // Escena de Papá Noel en trineo: llena el espacio libre debajo de los accesos
+            '.ig-xmas-colfill{align-self:stretch;}' +
+            '.ig-xmas-escena{flex:1;min-height:160px;position:relative;overflow:hidden;border-radius:14px;' +
+                'background:linear-gradient(180deg,#16213e 0%,#1d2340 45%,#22201c 100%);' +
+                'border:0.5px solid rgba(34,32,28,0.12);}' +
+            '.ig-xmas-luna{position:absolute;right:28px;top:20px;width:34px;height:34px;border-radius:50%;' +
+                'background:#f5ecd0;box-shadow:0 0 18px 6px rgba(245,236,208,0.25);}' +
+            '.ig-xmas-luna::after{content:"";position:absolute;left:9px;top:-4px;width:34px;height:34px;border-radius:50%;background:#18213d;}' +
+            '.ig-xmas-estrella{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;' +
+                'animation:igXmasTitila 2.4s ease-in-out infinite alternate;}' +
+            '@keyframes igXmasTitila{0%{opacity:.25;}100%{opacity:1;}}' +
+            '.ig-xmas-vuelo{position:absolute;left:0;top:22%;width:100%;height:90px;' +
+                'animation:igXmasVuelo 13s linear infinite;}' +
+            '.ig-xmas-vuelo svg{animation:igXmasBalanceo 2.2s ease-in-out infinite alternate;}' +
+            '@keyframes igXmasVuelo{0%{transform:translate(-300px,26px);}100%{transform:translate(100%,-18px);}}' +
+            '@keyframes igXmasBalanceo{0%{transform:translateY(-5px) rotate(-2deg);}100%{transform:translateY(5px) rotate(1deg);}}' +
+            '.ig-xmas-suelo{position:absolute;left:0;right:0;bottom:0;height:48px;}' +
+            '@media (max-width:768px){.ig-xmas-escena{display:none;}}' +
+            '@media (prefers-reduced-motion:reduce){' +
+                '.ig-xmas-vuelo{animation:none;left:50%;margin-left:-125px;width:250px;}' +
+                '.ig-xmas-vuelo svg, .ig-xmas-estrella{animation:none;}' +
+            '}';
         document.head.appendChild(css);
 
         // ---- Saludo (Navidad o Año Nuevo) ----
@@ -124,6 +194,31 @@
             acebo.className = 'ig-xmas-acebo';
             acebo.innerHTML = SVG_ACEBO;
             titulos[k].appendChild(acebo);
+        }
+
+        // ---- Papá Noel en trineo, debajo de las cards de la columna izquierda ----
+        var colIzq = document.querySelector('.ig-col-left');
+        if (colIzq) {
+            colIzq.classList.add('ig-xmas-colfill');
+            var escena = document.createElement('div');
+            escena.className = 'ig-xmas-escena';
+            var estrellas = '';
+            for (var e = 0; e < 26; e++) {
+                estrellas += '<span class="ig-xmas-estrella" style="left:' + (Math.random() * 100).toFixed(1) + '%;' +
+                    'top:' + (Math.random() * 60).toFixed(1) + '%;animation-delay:' + (Math.random() * 2.4).toFixed(2) + 's;' +
+                    (Math.random() < 0.3 ? 'width:3px;height:3px;' : '') + '"></span>';
+            }
+            escena.innerHTML = estrellas +
+                '<div class="ig-xmas-luna"></div>' +
+                '<div class="ig-xmas-vuelo">' + SVG_TRINEO + '</div>' +
+                '<svg class="ig-xmas-suelo" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true">' +
+                    '<path d="M0 30 Q60 14 130 26 T270 22 T400 28 L400 48 L0 48 Z" fill="#f7f2e7" opacity=".9"/>' +
+                    '<path d="M0 38 Q90 26 190 36 T400 34 L400 48 L0 48 Z" fill="#fff"/>' +
+                    '<path d="M40 30 L48 12 L56 30 Z M44 22 L48 6 L52 22 Z" fill="#0f3d2e"/>' +
+                    '<path d="M330 30 L340 8 L350 30 Z M335 20 L340 2 L345 20 Z" fill="#0f3d2e"/>' +
+                    '<path d="M356 32 L363 18 L370 32 Z" fill="#14532d"/>' +
+                '</svg>';
+            colIzq.appendChild(escena);
         }
 
         // ---- Guirnalda de luces ----
