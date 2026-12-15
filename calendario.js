@@ -14,6 +14,13 @@
     var DESPEDIDA_COLOR = '#ffffff';  // número en blanco
     var DESPEDIDA_SOFT  = '#ede9fe';  // violeta clarito (badges)
 
+    // ---- Fiestas: solo se marcan cuando navidad.js activa la temporada (window.IG_NAVIDAD) ----
+    var FIESTAS = {
+        '12-24': { nombre: 'Nochebuena', emoji: '🎄', bg: '#15803d' },  // verde
+        '12-25': { nombre: 'Navidad',    emoji: '🎄', bg: '#c81e1e' },  // rojo
+        '12-31': { nombre: 'Fin de año', emoji: '🥂', bg: '#15803d' }   // verde
+    };
+
     var FERIADOS = {
         '2026-01-01': 'Año Nuevo',
         '2026-02-16': 'Carnaval',
@@ -204,6 +211,21 @@
                 el.title = '🎉 ' + FERIADOS[dateKey];
             }
 
+            var fiesta = window.IG_NAVIDAD && FIESTAS[mmddKey];
+            if (fiesta) {
+                el.style.background = fiesta.bg;
+                el.style.color = '#ffffff';
+                el.style.borderRadius = '4px';
+                el.style.fontWeight = '700';
+                if (isToday) el.style.outline = '2px solid #f18a00';
+                el.title = fiesta.emoji + ' ' + (isHoliday || fiesta.nombre);
+                if (isHoliday) {
+                    holidaysThisMonth[holidaysThisMonth.length - 1].fiesta = fiesta;
+                } else {
+                    holidaysThisMonth.push({ day: day, name: fiesta.nombre, fiesta: fiesta });
+                }
+            }
+
             grid.appendChild(el);
         }
 
@@ -216,6 +238,8 @@
                 row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11px;color:#3D3935;';
                 row.innerHTML = isDesp
                     ? '<span style="background:' + DESPEDIDA_BG + ';color:' + DESPEDIDA_COLOR + ';border-radius:4px;padding:2px 6px;font-weight:600;min-width:24px;text-align:center;">' + h.day + '</span>🎉 ' + h.name
+                    : h.fiesta
+                    ? '<span style="background:' + h.fiesta.bg + ';color:#fff;border-radius:4px;padding:2px 6px;font-weight:600;min-width:24px;text-align:center;">' + h.day + '</span>' + h.fiesta.emoji + ' ' + h.name
                     : '<span style="background:#faeeda;color:#BA7517;border-radius:4px;padding:2px 6px;font-weight:600;min-width:24px;text-align:center;">' + h.day + '</span>' + h.name;
                 holidayDiv.appendChild(row);
             });
@@ -252,6 +276,9 @@
             birthdayDiv.innerHTML = '<span style="font-size:11px;color:#B4B2A9;">Sin cumpleaños este mes</span>';
         }
     }
+
+    // Para que navidad.js (u otro script) pueda volver a dibujar el mes actual
+    window.igCalRefresh = function() { renderCal(curYear, curMonth); };
 
     window.igCalPrev = function() {
         curMonth--;
