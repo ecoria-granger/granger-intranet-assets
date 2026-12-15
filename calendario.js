@@ -9,6 +9,7 @@
 
     // ---- Despedida de fin de año: color propio + cuenta regresiva ----
     var DESPEDIDA_FECHA = '2026-12-18';
+    var DESPEDIDA_HORA  = '00:00';       // hora a la que llega a cero el cronómetro (ej: '20:30')
     var DESPEDIDA_BG    = '#6d28d9';  // violeta (fondo de la celda)
     var DESPEDIDA_COLOR = '#ffffff';  // número en blanco
     var DESPEDIDA_SOFT  = '#ede9fe';  // violeta clarito (badges)
@@ -40,56 +41,89 @@
 
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
-    // ---- Cuenta regresiva a la despedida (se muestra arriba de la grilla) ----
+    // ---- Cronómetro de cuenta regresiva a la despedida (arriba de la grilla) ----
+    function despedidaDate() {
+        var p = DESPEDIDA_FECHA.split('-');
+        var h = DESPEDIDA_HORA.split(':');
+        return new Date(+p[0], +p[1] - 1, +p[2], +h[0] || 0, +h[1] || 0, 0);
+    }
+
+    function cdUnidad(key, label) {
+        return '<div style="flex:1;min-width:0;padding:6px 0 5px;border-radius:8px;text-align:center;' +
+                   'background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.22);">' +
+                   '<div data-cd="' + key + '" style="font-size:20px;font-weight:800;line-height:1;' +
+                       'font-variant-numeric:tabular-nums;">--</div>' +
+                   '<div style="font-size:8.5px;text-transform:uppercase;letter-spacing:0.7px;opacity:0.85;margin-top:3px;">' + label + '</div>' +
+               '</div>';
+    }
+
     function renderCountdown() {
         var grid = document.getElementById('ig-cal-grid');
         if (!grid || !grid.parentNode) return;
 
         var box = document.getElementById('ig-cal-countdown');
-        var p = DESPEDIDA_FECHA.split('-');
-        var evento = new Date(+p[0], +p[1] - 1, +p[2]);
+        var evento = despedidaDate();
         var ahora = new Date();
-        var hoy0 = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-        var dias = Math.round((evento - hoy0) / 86400000);
+        var finDelDia = new Date(evento.getFullYear(), evento.getMonth(), evento.getDate() + 1);
 
-        // Ya pasó: no mostramos nada
-        if (dias < 0) { if (box) box.parentNode.removeChild(box); return; }
+        // Ya pasó el día de la despedida: sacamos el cronómetro
+        if (ahora >= finDelDia) {
+            if (box && box.parentNode) box.parentNode.removeChild(box);
+            return;
+        }
 
         if (!box) {
             box = document.createElement('div');
             box.id = 'ig-cal-countdown';
             box.style.cssText =
-                'display:flex;align-items:center;gap:12px;margin:0 0 10px 0;padding:10px 12px;' +
-                'border-radius:10px;color:#fff;font-family:inherit;' +
+                'margin:0 0 10px 0;padding:10px 12px 12px;border-radius:10px;color:#fff;font-family:inherit;' +
                 'background:linear-gradient(135deg,#7c3aed 0%,' + DESPEDIDA_BG + ' 60%,#4c1d95 100%);' +
                 'box-shadow:0 4px 12px rgba(109,40,217,0.25);';
             grid.parentNode.insertBefore(box, grid);
         }
 
-        var DIAS_SEM = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-        var fechaTxt = DIAS_SEM[evento.getDay()] + ' ' + evento.getDate() + ' de ' + MESES[evento.getMonth()];
+        var faltan = evento - ahora;
 
-        if (dias === 0) {
-            box.innerHTML =
-                '<div style="font-size:28px;line-height:1;">🎉</div>' +
-                '<div style="line-height:1.3;">' +
-                    '<div style="font-size:13px;font-weight:700;">¡Hoy es la despedida!</div>' +
-                    '<div style="font-size:11px;opacity:0.85;">Despedida fin de Año Granger · ¡A festejar!</div>' +
-                '</div>';
+        // Llegó la hora: mensaje de festejo
+        if (faltan <= 0) {
+            if (box.getAttribute('data-modo') !== 'fiesta') {
+                box.setAttribute('data-modo', 'fiesta');
+                box.innerHTML =
+                    '<div style="display:flex;align-items:center;gap:10px;">' +
+                        '<div style="font-size:28px;line-height:1;">🎉</div>' +
+                        '<div style="line-height:1.3;">' +
+                            '<div style="font-size:13px;font-weight:700;">¡Hoy es la despedida!</div>' +
+                            '<div style="font-size:11px;opacity:0.85;">Despedida fin de Año Granger · ¡A festejar!</div>' +
+                        '</div>' +
+                    '</div>';
+            }
             return;
         }
 
-        box.innerHTML =
-            '<div style="flex:0 0 auto;min-width:46px;padding:4px 6px;border-radius:8px;text-align:center;' +
-                'background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.25);">' +
-                '<div style="font-size:24px;font-weight:800;line-height:1;">' + dias + '</div>' +
-                '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.6px;opacity:0.9;margin-top:2px;">' +
-                    (dias === 1 ? 'día' : 'días') + '</div>' +
-            '</div>' +
-            '<div style="line-height:1.3;min-width:0;">' +
-                '<div style="font-size:12px;font-weight:700;">🎉 ' + (dias === 1 ? '¡Mañana es la despedida!' : 'Faltan ' + dias + ' días para la despedida') + '</div>' +
-                '<div style="font-size:11px;opacity:0.85;">Fin de Año Granger · ' + fechaTxt + '</div>' +
-            '</div>';
+        // Armamos la estructura una sola vez; después solo cambian los números
+        if (box.getAttribute('data-modo') !== 'crono') {
+            box.setAttribute('data-modo', 'crono');
+            var DIAS_SEM = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+            var fechaTxt = DIAS_SEM[evento.getDay()] + ' ' + evento.getDate() + ' de ' + MESES[evento.getMonth()];
+            box.innerHTML =
+                '<div style="font-size:12px;font-weight:700;line-height:1.3;">🎉 Despedida fin de Año Granger</div>' +
+                '<div style="font-size:10.5px;opacity:0.85;margin-bottom:8px;">' + fechaTxt + '</div>' +
+                '<div style="display:flex;gap:5px;">' +
+                    cdUnidad('d', 'días') + cdUnidad('h', 'horas') + cdUnidad('m', 'min') + cdUnidad('s', 'seg') +
+                '</div>';
+        }
+
+        var seg = Math.floor(faltan / 1000);
+        var valores = {
+            d: Math.floor(seg / 86400),
+            h: pad(Math.floor(seg % 86400 / 3600)),
+            m: pad(Math.floor(seg % 3600 / 60)),
+            s: pad(seg % 60)
+        };
+        var celdas = box.querySelectorAll('[data-cd]');
+        for (var i = 0; i < celdas.length; i++) {
+            celdas[i].textContent = valores[celdas[i].getAttribute('data-cd')];
+        }
     }
 
     function renderCal(year, month) {
@@ -234,8 +268,8 @@
     function init() {
         renderCal(curYear, curMonth);
         renderCountdown();
-        // Re-chequea cada minuto para que el número baje solo al pasar la medianoche
-        setInterval(renderCountdown, 60000);
+        // Actualiza el cronómetro cada segundo
+        setInterval(renderCountdown, 1000);
     }
 
     if (document.readyState === 'loading') {
