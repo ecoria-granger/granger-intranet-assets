@@ -100,7 +100,7 @@
                         '<div style="font-size:28px;line-height:1;">🎉</div>' +
                         '<div style="line-height:1.3;">' +
                             '<div style="font-size:13px;font-weight:700;">¡Hoy es la despedida!</div>' +
-                            '<div style="font-size:11px;opacity:0.85;">Despedida fin de Año Granger · ¡A festejar!</div>' +
+                            '<div style="font-size:11px;opacity:0.85;">Fiesta de fin de Año · ¡A festejar!</div>' +
                         '</div>' +
                     '</div>';
             }
